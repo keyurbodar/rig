@@ -223,6 +223,16 @@ enabled = true
 # --- Ecosystem Entity CSVs (pure projects/builders only; zero partners mixed in) ---
 
 [[sources]]
+name = "entities_vips"
+kind = "csv_sheet"
+target = "~/.config/sieve/entities/vips.csv"
+cron = "0 */12 * * *"
+tags = ["vip"]
+weight = 3
+limit = 500
+enabled = true
+
+[[sources]]
 name = "entities_base"
 kind = "csv_sheet"
 target = "~/.config/sieve/entities/base.csv"

@@ -1,0 +1,12 @@
+handle,category,role,status,vip,official,ecosystem,notes
+base,official,official,active,true,true,"aionbase,base,vip",
+brian_armstrong,official,official,active,true,true,"base,vip",Official ecosystem account
+buildonbase,unclassified,ecosystem,active,true,true,"aionbase,base,vip",
+coinbase,official,official,active,true,true,"aionbase,base,vip",
+coinbasedev,official,official,active,true,true,"aionbase,base,vip",
+coinbasewallet,official,official,active,true,true,"base,vip",
+enter_elysium,official,official,active,true,true,"elysium,vip",Official ecosystem account
+jessepollak,unclassified,ecosystem,active,true,true,"aionbase,base,vip",
+robinhoodapp,official,official,active,true,true,"robinhood,vip",
+robinhoodcrypto,official,official,active,true,true,"robinhood,vip",
+vladtenev,unclassified,ecosystem,active,true,true,"robinhood,vip",

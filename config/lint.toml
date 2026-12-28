@@ -1,0 +1,14 @@
+forbid_em_dash = true
+check_blacklist = true
+max_handle_repeats = 3
+banned_substrings = [
+  "game-changer",
+  "game changer",
+  "here's why",
+  "let's dive in",
+  "delve into",
+  "huge if true",
+  "buckle up",
+  "revolutionizing",
+]
+banned_regexes = []

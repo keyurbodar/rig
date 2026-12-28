@@ -1,0 +1,263 @@
+lint_rules_file = "/home/ubuntu/.t3/projects/press/config/lint.toml"
+
+[db]
+driver = "sqlite"
+path = "~/.local/share/sieve/sieve.db"
+postgres_url_env = "SIEVE_DATABASE_URL"
+
+[server]
+http_listen = "127.0.0.1:8788"
+api_token_env = "SIEVE_API_TOKEN"
+
+[leech]
+bin = "/home/ubuntu/.t3/projects/leech/leech"
+cookies_path = "~/.config/leech/cookies.toml"
+
+# --- Outbound Webhooks (wake agents, Telegram/Discord/n8n on alerts, partner changes, or sync errors) ---
+# [[webhooks]]
+# name = "agent_wakeup"
+# url = "https://your-webhook-endpoint.example/sieve"
+# events = ["alert", "partner_change", "sync_error"]
+# secret_env = "SIEVE_WEBHOOK_SECRET"
+# enabled = true
+
+# --- 5 Media Pages ---
+
+[[pages]]
+name = "basehub"
+handle = "@BaseHubHB"
+tag = "base"
+recap_window_hours = 24
+bullet = "■"
+min_followers = 1000
+spotlight_cooldown_days = 21
+
+[[pages]]
+name = "aionbase"
+handle = "@AIonBase_"
+tag = "aionbase"
+recap_window_hours = 48
+bullet = "■"
+min_followers = 1000
+spotlight_cooldown_days = 21
+
+[[pages]]
+name = "robinhub"
+handle = "@RobinHubHB"
+tag = "robinhood"
+recap_window_hours = 24
+bullet = "■"
+min_followers = 1000
+spotlight_cooldown_days = 21
+
+[[pages]]
+name = "robinhoodhub"
+handle = "@RobinhoodHub"
+tag = "robinhood"
+recap_window_hours = 24
+bullet = "-"
+min_followers = 1000
+spotlight_cooldown_days = 21
+
+[[pages]]
+name = "elysiumhub"
+handle = "@ElysiumHubHB"
+tag = "elysium"
+recap_window_hours = 24
+bullet = "■"
+min_followers = 500
+spotlight_cooldown_days = 21
+
+# --- Hub Block X Lists (self-healing cookie affinity via leech) ---
+
+[[sources]]
+name = "vip_list"
+kind = "x_list"
+target = "2124804484790628832"
+cron = "0 * * * *"
+tags = ["vip", "base", "robinhood", "aionbase", "elysium"]
+weight = 3
+limit = 60
+on_ingest = "/home/ubuntu/.t3/projects/press/config/hooks/vip_alert.lua"
+enabled = true
+
+[[sources]]
+name = "base_list"
+kind = "x_list"
+target = "2125895995779432666"
+cron = "0 */5 * * *"
+tags = ["base"]
+weight = 1
+limit = 100
+enabled = true
+
+[[sources]]
+name = "aionbase_list"
+kind = "x_list"
+target = "2125896024594288942"
+cron = "0 */5 * * *"
+tags = ["aionbase"]
+weight = 1
+limit = 100
+enabled = true
+
+[[sources]]
+name = "robinhood_list"
+kind = "x_list"
+target = "2125896025403744455"
+cron = "0 */5 * * *"
+tags = ["robinhood"]
+weight = 1
+limit = 100
+enabled = true
+
+[[sources]]
+name = "elysium_list"
+kind = "x_list"
+target = "2125896026284560663"
+cron = "0 */5 * * *"
+tags = ["elysium"]
+weight = 1
+limit = 100
+enabled = true
+
+[[sources]]
+name = "partners_list"
+kind = "x_list"
+target = "2125896028452745520"
+cron = "0 */5 * * *"
+tags = ["partners", "base", "robinhood", "elysium"]
+weight = 2
+limit = 60
+enabled = true
+
+# --- Own-Page Telemetry Sources (feeds `sieve perf <page>`) ---
+
+[[sources]]
+name = "own_basehub"
+kind = "x_user"
+target = "BaseHubHB"
+cron = "0 */6 * * *"
+tags = ["own", "base"]
+weight = 1
+limit = 40
+enabled = true
+
+[[sources]]
+name = "own_aionbase"
+kind = "x_user"
+target = "AIonBase_"
+cron = "0 */6 * * *"
+tags = ["own", "aionbase"]
+weight = 1
+limit = 40
+enabled = true
+
+[[sources]]
+name = "own_robinhub"
+kind = "x_user"
+target = "RobinHubHB"
+cron = "0 */6 * * *"
+tags = ["own", "robinhood"]
+weight = 1
+limit = 40
+enabled = true
+
+[[sources]]
+name = "own_robinhoodhub"
+kind = "x_user"
+target = "RobinhoodHub"
+cron = "0 */6 * * *"
+tags = ["own", "robinhood"]
+weight = 1
+limit = 40
+enabled = true
+
+[[sources]]
+name = "own_elysiumhub"
+kind = "x_user"
+target = "ElysiumHubHB"
+cron = "0 */6 * * *"
+tags = ["own", "elysium"]
+weight = 1
+limit = 40
+enabled = true
+
+# --- RSS / Atom ---
+
+[[sources]]
+name = "base_blog_rss"
+kind = "rss"
+target = "https://blog.base.org/rss.xml"
+cron = "0 */2 * * *"
+tags = ["base"]
+weight = 2
+limit = 30
+enabled = true
+
+[[sources]]
+name = "sec_hood_atom"
+kind = "rss"
+target = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001783879&type=&dateb=&owner=include&count=20&output=atom"
+cron = "0 */2 * * *"
+tags = ["robinhood"]
+weight = 3
+limit = 20
+enabled = true
+  [[sources.headers]]
+  name = "User-Agent"
+  value = "SieveResearch research@hubblock.io"
+
+# --- Partners (STRICTLY separate from ecosystem CSVs; delta changes fire `partner_change` webhooks) ---
+
+[[sources]]
+name = "partners_sheet"
+kind = "csv_sheet"
+target = "https://docs.google.com/spreadsheets/d/1vvRhbAUkNMLyyQgnAPYNLpe4hyhSo9m3Spi8xlNsp7U/export?format=csv&gid=1572978416"
+cron = "0 */6 * * *"
+tags = ["partners"]
+weight = 1
+limit = 500
+enabled = true
+
+# --- Ecosystem Entity CSVs (pure projects/builders only; zero partners mixed in) ---
+
+[[sources]]
+name = "entities_base"
+kind = "csv_sheet"
+target = "/home/ubuntu/.t3/projects/press/config/entities/base.csv"
+cron = "0 */12 * * *"
+tags = ["base"]
+weight = 1
+limit = 1000
+enabled = true
+
+[[sources]]
+name = "entities_aionbase"
+kind = "csv_sheet"
+target = "/home/ubuntu/.t3/projects/press/config/entities/aionbase.csv"
+cron = "0 */12 * * *"
+tags = ["aionbase"]
+weight = 1
+limit = 1000
+enabled = true
+
+[[sources]]
+name = "entities_robinhood"
+kind = "csv_sheet"
+target = "/home/ubuntu/.t3/projects/press/config/entities/robinhood.csv"
+cron = "0 */12 * * *"
+tags = ["robinhood"]
+weight = 1
+limit = 1000
+enabled = true
+
+[[sources]]
+name = "entities_elysium"
+kind = "csv_sheet"
+target = "/home/ubuntu/.t3/projects/press/config/entities/elysium.csv"
+cron = "0 */12 * * *"
+tags = ["elysium"]
+weight = 1
+limit = 1000
+enabled = true

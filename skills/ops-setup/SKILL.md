@@ -42,17 +42,33 @@ sieve doctor
 Confirm `sieve doctor` prints `HEALTHY` (7/7 checks). Fix any failing source before continuing.
 
 ## 5. Wire MCP servers (T3 Code, Claude Code, Cursor, or remote host)
-- Local stdio MCP:
+- **Local mode (default — zero tokens required):**
   - `sieve`: `sieve mcp --transport stdio`
   - `leech`: `leech mcp --transport stdio`
-- Hosted HTTP MCP (set `SIEVE_API_TOKEN` before binding non-loopback):
-  ```bash
-  SIEVE_API_TOKEN="<strong-secret>" sieve mcp --transport http --listen 0.0.0.0:8788
-  ```
+- **Hosted HTTP MCP mode (only when exposing over a VPS / network):**
+  - Generate `SIEVE_API_TOKEN` automatically if not already set (store in `~/.config/sieve/.env`, `chmod 600`, never commit to git):
+    ```bash
+    mkdir -p ~/.config/sieve
+    if [ ! -f ~/.config/sieve/.env ] || ! grep -q '^SIEVE_API_TOKEN=' ~/.config/sieve/.env; then
+      printf 'SIEVE_API_TOKEN=%s\n' "$(openssl rand -hex 32)" >> ~/.config/sieve/.env
+      chmod 600 ~/.config/sieve/.env
+    fi
+    set -a && . ~/.config/sieve/.env && set +a
+    sieve mcp --transport http --listen 0.0.0.0:8788
+    ```
 
 ## 6. Start background daemon & optional webhooks
-- To enable agent wakeups on Lua alerts, partner changes, or sync errors, uncomment `[[webhooks]]` in `config/sieve.toml` and export `SIEVE_WEBHOOK_SECRET`.
+- **Optional webhooks:** if the user provides a webhook URL (Discord/Slack/Telegram/n8n/agent endpoint), add a `[[webhooks]]` block in `config/sieve.toml`.
+  - For plain Discord/Slack/Telegram webhooks, omit `secret_env`.
+  - If the receiver supports HMAC-SHA256 (`X-Sieve-Signature`), generate `SIEVE_WEBHOOK_SECRET` automatically into `~/.config/sieve/.env`:
+    ```bash
+    if ! grep -q '^SIEVE_WEBHOOK_SECRET=' ~/.config/sieve/.env 2>/dev/null; then
+      printf 'SIEVE_WEBHOOK_SECRET=%s\n' "$(openssl rand -hex 32)" >> ~/.config/sieve/.env
+      chmod 600 ~/.config/sieve/.env
+    fi
+    ```
 - Run the scheduler (hot-reloads `sieve.toml` automatically):
   ```bash
+  [ -f ~/.config/sieve/.env ] && { set -a && . ~/.config/sieve/.env && set +a; }
   sieve daemon --tick-sec 30
   ```

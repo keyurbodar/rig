@@ -1,15 +1,15 @@
-# press
+# rig
 
 Editorial operations workspace built on `leech` + `sieve`.
 
 To bootstrap on any machine or agent (T3 Code, Claude Code, Cursor, OpenClaw), open this folder and say:
 
-> "Setup press using `AGENTS.md` and `skills/ops-setup/SKILL.md`."
+> "Setup rig using `AGENTS.md` and `skills/ops-setup/SKILL.md`."
 
 ## Layout
 
 ```text
-press/
+rig/
   AGENTS.md                        # Rattle-style router (setup, 3 content tiers, 4 ops skills)
   config/
     sieve.toml                     # Pages, X lists, own-page telemetry, RSS/SEC, partners_sheet, webhooks

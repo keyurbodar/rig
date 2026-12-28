@@ -5,7 +5,7 @@ description: Turnkey setup of leech, sieve, config symlinks, MCP servers, daemon
 
 # Ops: Turnkey Setup
 
-Run this end-to-end whenever the user says "setup press" or bootstraps a new machine.
+Run this end-to-end whenever the user says "setup rig" or bootstraps a new machine.
 
 ## 1. Install binaries (no Blood toolchain needed)
 ```bash

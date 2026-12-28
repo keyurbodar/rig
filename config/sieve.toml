@@ -1,4 +1,4 @@
-lint_rules_file = "/home/ubuntu/.t3/projects/press/config/lint.toml"
+lint_rules_file = "/home/ubuntu/.t3/projects/rig/config/lint.toml"
 
 [db]
 driver = "sqlite"
@@ -78,7 +78,7 @@ cron = "0 * * * *"
 tags = ["vip", "base", "robinhood", "aionbase", "elysium"]
 weight = 3
 limit = 60
-on_ingest = "/home/ubuntu/.t3/projects/press/config/hooks/vip_alert.lua"
+on_ingest = "/home/ubuntu/.t3/projects/rig/config/hooks/vip_alert.lua"
 enabled = true
 
 [[sources]]
@@ -225,7 +225,7 @@ enabled = true
 [[sources]]
 name = "entities_base"
 kind = "csv_sheet"
-target = "/home/ubuntu/.t3/projects/press/config/entities/base.csv"
+target = "/home/ubuntu/.t3/projects/rig/config/entities/base.csv"
 cron = "0 */12 * * *"
 tags = ["base"]
 weight = 1
@@ -235,7 +235,7 @@ enabled = true
 [[sources]]
 name = "entities_aionbase"
 kind = "csv_sheet"
-target = "/home/ubuntu/.t3/projects/press/config/entities/aionbase.csv"
+target = "/home/ubuntu/.t3/projects/rig/config/entities/aionbase.csv"
 cron = "0 */12 * * *"
 tags = ["aionbase"]
 weight = 1
@@ -245,7 +245,7 @@ enabled = true
 [[sources]]
 name = "entities_robinhood"
 kind = "csv_sheet"
-target = "/home/ubuntu/.t3/projects/press/config/entities/robinhood.csv"
+target = "/home/ubuntu/.t3/projects/rig/config/entities/robinhood.csv"
 cron = "0 */12 * * *"
 tags = ["robinhood"]
 weight = 1
@@ -255,7 +255,7 @@ enabled = true
 [[sources]]
 name = "entities_elysium"
 kind = "csv_sheet"
-target = "/home/ubuntu/.t3/projects/press/config/entities/elysium.csv"
+target = "/home/ubuntu/.t3/projects/rig/config/entities/elysium.csv"
 cron = "0 */12 * * *"
 tags = ["elysium"]
 weight = 1

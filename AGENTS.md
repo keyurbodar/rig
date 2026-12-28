@@ -1,4 +1,4 @@
-# press
+# rig
 
 Editorial workspace powered by `leech` (X collector) and `sieve` (intelligence, attention graph, telemetry, ledger, linter, webhooks).
 

@@ -19,10 +19,13 @@ leech --version && sieve --version
 ```
 
 ## 2. Link workspace config to `~/.config/sieve/`
-Point `sieve` at this repo's `config/sieve.toml` (update paths inside `config/sieve.toml` if this repo lives at a different path, and set `[leech] bin = "~/.local/bin/leech"`):
+Symlink this repo's `config/` directory (or files) into `~/.config/sieve/` so `sieve.toml`, `lint.toml`, `hooks/`, and `entities/` resolve automatically:
 ```bash
 mkdir -p ~/.config/sieve
 ln -sf "$(pwd)/config/sieve.toml" ~/.config/sieve/sieve.toml
+ln -sf "$(pwd)/config/lint.toml" ~/.config/sieve/lint.toml
+ln -sfn "$(pwd)/config/hooks" ~/.config/sieve/hooks
+ln -sfn "$(pwd)/config/entities" ~/.config/sieve/entities
 ```
 
 ## 3. Verify X cookies (never commit or print secrets)

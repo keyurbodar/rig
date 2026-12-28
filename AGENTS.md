@@ -1,6 +1,13 @@
 # rig
 
-Editorial workspace powered by `leech` (X collector) and `sieve` (intelligence, attention graph, telemetry, ledger, linter, webhooks).
+Editorial operations workspace powered by `leech` (X collector) and `sieve` (intelligence, attention graph, telemetry, ledger, linter, webhooks).
+
+## Dependencies
+
+- **[leech](https://github.com/keyurbodar/leech)** (X collector, cookie pool, self-healing GraphQL):
+  `curl -fsSL https://raw.githubusercontent.com/keyurbodar/leech/main/install.sh | sh`
+- **[sieve](https://github.com/keyurbodar/sieve)** (SQLite/FTS5 store, VIP attention graph, trends, telemetry, linter, webhooks, MCP):
+  `curl -fsSL https://raw.githubusercontent.com/keyurbodar/sieve/main/install.sh | sh`
 
 | Task | Read | Primary Tool |
 |---|---|---|

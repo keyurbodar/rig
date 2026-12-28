@@ -1,6 +1,13 @@
 # rig
 
-Editorial operations workspace built on `leech` + `sieve`.
+Editorial operations workspace built on [leech](https://github.com/keyurbodar/leech) + [sieve](https://github.com/keyurbodar/sieve).
+
+## Dependencies (Prebuilt Linux `x86_64`)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/keyurbodar/leech/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/keyurbodar/sieve/main/install.sh | sh
+```
 
 To bootstrap on any machine or agent (T3 Code, Claude Code, Cursor, OpenClaw), open this folder and say:
 

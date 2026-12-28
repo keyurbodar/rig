@@ -1,6 +1,6 @@
 ---
 name: tier1-recap
-description: Write Tier 1 daily (24h), AIonBase (48h), and weekly recaps using sieve brief.
+description: Write daily (24h), AIonBase (48h), and weekly CT recaps using sieve brief.
 ---
 
 # Tier 1: Recaps
@@ -8,20 +8,24 @@ description: Write Tier 1 daily (24h), AIonBase (48h), and weekly recaps using s
 Read `skills/voice/SKILL.md` alongside this file.
 
 ## Loop
-1. Pull pre-clustered, deduped context:
+1. Pull pre-clustered, deduped items (already skips covered items from `approved`/`published` posts):
    ```bash
    sieve brief <page> daily_recap --window 24     # 48 for aionbase, 168 for weekly_recap
    ```
-   `sieve brief` automatically excludes items already covered in `approved`/`published` ledger entries.
-2. Select **8 to 12** highest-signal clusters (never pad weak news; never exceed 14).
-3. Verify each selected cluster has a primary source (official post, blog, or SEC filing). If a cluster references a long thread or X Article, inspect it with `leech thread <id>` or `leech article <id>`.
+2. Pick **8-12** strongest items (never pad weak news; cap at 14). Check threads/articles with `leech thread <id>` or `leech article <id>` if needed.
+3. Categorize in strict order when using sections:
+   - **NEWS**: official accounts only (e.g. `@base`, `@coinbase`, official protocol accounts).
+   - **STATS**: main point is a real figure (volume, TVL, fees, supply).
+   - **LAUNCHES**: product, vault, market, or app goes live.
+   - **ECOSYSTEM**: everything else.
 4. Format:
-   - Punchy opening hook line (<140 chars, names the page/window).
-   - Blank line between every bullet for dwell and read-through.
-   - 1 crisp fact per project, **8-14 words**, using the page's configured bullet (`■` or `-`).
-   - No source URLs in the main post body (put references in a reply if needed), no empty sections, no generic wrap-up sentence.
-5. For **Weekly Recaps**: start from the page's published dailies (`sieve content list --page <page> --status published`) plus a 7d `sieve brief <page> weekly_recap --window 168` gap pass.
-6. Gate and record:
+   - Short hook line (<140 chars, normal case, no all-caps).
+   - Blank line between bullets for easy scanning and dwell.
+   - One line per item: `<bullet> @handle plain fact with figure.` (8-14 words).
+   - No URLs in the post body, no filler outro, no drafting notes inside the copy.
+5. Include a short **Owner Check** block *below* the post listing: time window used, any non-official/unverified items, or chain-affiliation doubts.
+6. For **Weekly Recaps**: check `sieve content list --page <page> --status published` + run `sieve brief <page> weekly_recap --window 168` to catch gaps.
+7. Gate and log:
    ```bash
    sieve lint draft.md --page <page> --algo
    sieve content add --page <page> --series daily_recap --title "<title>" --body "$(cat draft.md)" --item-ids "<csv_ids>" --handles "<csv_handles>"
